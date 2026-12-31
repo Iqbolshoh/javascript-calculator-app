@@ -13,40 +13,40 @@
 <body>
     <div class="calculator">
         <div class="display">
-            <div class="history-btn"><i class="fas fa-clock"></i></div>
+            <div class="history-btn" role="button" tabindex="0" aria-label="Show history" title="History (H)"><i class="fas fa-clock"></i></div>
             <div class="previous-operand"></div>
-            <div class="current-operand">0</div>
+            <div class="current-operand" aria-live="polite">0</div>
         </div>
         <div class="buttons">
             <button class="function clear"> AC</button>
-            <button class="function backspace"><i class="fas fa-backspace"></i></button>
-            <button class="function percent"><i class="fas fa-percentage"></i></button>
-            <button class="operator"><i class="fas fa-divide"></i></button>
+            <button class="function backspace" aria-label="Backspace"><i class="fas fa-backspace"></i></button>
+            <button class="function percent" aria-label="Percent"><i class="fas fa-percentage"></i></button>
+            <button class="operator" data-op="÷" aria-label="Divide"><i class="fas fa-divide"></i></button>
 
             <button class="number">7</button>
             <button class="number">8</button>
             <button class="number">9</button>
-            <button class="operator"><i class="fas fa-times"></i></button>
+            <button class="operator" data-op="×" aria-label="Multiply"><i class="fas fa-times"></i></button>
 
             <button class="number">4</button>
             <button class="number">5</button>
             <button class="number">6</button>
-            <button class="operator"><i class="fas fa-minus"></i></button>
+            <button class="operator" data-op="-" aria-label="Subtract"><i class="fas fa-minus"></i></button>
 
             <button class="number">1</button>
             <button class="number">2</button>
             <button class="number">3</button>
-            <button class="operator"><i class="fas fa-plus"></i></button>
+            <button class="operator" data-op="+" aria-label="Add"><i class="fas fa-plus"></i></button>
 
             <button class="number span-2">0</button>
             <button class="number">.</button>
-            <button class="equals"><i class="fas fa-equals"></i></button>
+            <button class="equals" aria-label="Equals"><i class="fas fa-equals"></i></button>
         </div>
 
         <div class="history-panel">
             <div class="history-header">
                 <div class="history-title"><i class="fas fa-history"></i> History</div>
-                <button class="close-history"><i class="fas fa-times"></i></button>
+                <button class="close-history" aria-label="Close history"><i class="fas fa-times"></i></button>
             </div>
             <div class="history-content">
                 <div class="history-items"></div>

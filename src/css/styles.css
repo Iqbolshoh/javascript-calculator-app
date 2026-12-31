@@ -16,6 +16,7 @@ body {
 
 .calculator {
     width: 360px;
+    max-width: 100%;
     background: #ffffff;
     border-radius: 24px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
@@ -45,9 +46,15 @@ body {
 .current-operand {
     font-size: 3rem;
     font-weight: 300;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
     line-height: 1.2;
+}
+
+.current-operand::-webkit-scrollbar {
+    display: none;
 }
 
 .buttons {
@@ -196,6 +203,18 @@ button:active {
     background: rgba(255, 255, 255, 0.2);
 }
 
+.history-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.close-history,
+.clear-history,
+.delete-history-item {
+    margin: 0;
+}
+
 .history-content {
     flex-grow: 1;
     overflow-y: auto;
@@ -310,4 +329,32 @@ button:active {
 
 .history-content::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.3);
+}
+.history-btn:focus-visible,
+button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 12px;
+    }
+
+    button {
+        padding: 16px 8px;
+    }
+
+    .current-operand {
+        font-size: 2.5rem;
+    }
+}
+
+/* Long expressions shrink so the end of what is being typed stays visible. */
+.current-operand.long {
+    font-size: 2.25rem;
+}
+
+.current-operand.longer {
+    font-size: 1.6rem;
 }
